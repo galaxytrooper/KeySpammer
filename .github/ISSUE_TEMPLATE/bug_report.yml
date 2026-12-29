@@ -1,0 +1,63 @@
+name: Bug report
+description: Report something that is not working as expected.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please remove personal information and never paste tokens, passwords, or private logs.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+      placeholder: Tapping did not start, stopped too early, the wrong key was sent, ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open E Spammer 1.1.0
+        2. Set TAP KEY to ...
+        3. Focus ...
+        4. Press ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: E Spammer version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: Target app or game
+      description: What was focused when the issue happened? If it is a game, say whether it was windowed, borderless, or fullscreen.
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Keybinds and settings
+      placeholder: "TAP KEY E, STOP KEY F8, 30 taps/s, 4 px, 3 sec"
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots, exact status text, or anything else that helps.

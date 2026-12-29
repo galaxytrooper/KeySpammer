@@ -1,0 +1,19 @@
+# Build outputs
+/build/
+/dist/
+/artifacts/
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor and OS files
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

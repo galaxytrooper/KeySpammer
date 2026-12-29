@@ -1,0 +1,62 @@
+E SPAMMER 1.1.0
+===============
+Taps a key repeatedly until the mouse moves. E is the default; switch keys in the header.
+
+QUICK START
+-----------
+1. Double-click ESpammer.exe.
+2. Leave the defaults or adjust TAP KEY, STOP KEY, SPEED, STOP DISTANCE and COUNTDOWN.
+3. Focus the app that should receive the taps, put the pointer where it can stay still,
+   and press the stop hotkey (F8 by default). Or click Start tapping and switch to the
+   target window during the countdown. Taps go to whichever window has focus when
+   tapping begins.
+4. Tapping begins when the countdown ends.
+5. Stop by moving the pointer farther than the stop distance, pressing the stop hotkey,
+   or clicking Stop.
+
+KEYBINDS
+--------
+The top-right chips control both keys. Click a chip, press a key, or press Esc to cancel.
+
+TAP KEY (default E):
+  Letters A-Z, digits 0-9, F1-F24, Space, Enter, Tab, Backspace, Insert, Delete, Home,
+  End, Page Up, Page Down, arrow keys, and numpad keys/operators.
+
+STOP KEY (default F8):
+  Any single F1-F24 key. It is registered system-wide so it works from the target app.
+
+- The tap key and stop hotkey cannot be the same key.
+- If another app already owns an F-key, capture stays open and tells you to pick another.
+- If the STOP KEY caption turns amber, the chosen hotkey is unavailable globally, usually
+  because another app already owns it. Mouse movement still stops tapping; click STOP KEY
+  to choose a free F-key.
+- Changing a binding updates the keycap, status text, and Start/Stop button labels.
+- Keybind changes are not saved between launches.
+
+SETTINGS
+--------
+Speed:         30 taps per second (range 5-100)
+Stop distance: 4 pixels (range 1-50)
+Countdown:     3 seconds (range 0-10)
+
+- Change a value with the - / + buttons, the mouse wheel over it, or the arrow keys
+  after clicking it. Home and End jump to the minimum and maximum.
+- Settings and keybinds are locked while tapping and reset on the next launch.
+
+IF A KEY IS NOT SENT
+--------------------
+- Taps go to the focused window, not necessarily the window under the pointer. Focus
+  your target before starting, or switch to it during the countdown.
+- If the target is running as administrator, run E Spammer as administrator too.
+- Some apps and games ignore simulated keyboard input for policy or security reasons.
+  E Spammer does not bypass anti-cheat or other access controls.
+
+REQUIREMENTS
+------------
+Windows 10 or Windows 11 with .NET Framework 4.8 (included with Windows).
+No installer, network access, telemetry, or third-party runtime. Single executable.
+
+SOURCE AND TESTS
+----------------
+The project folder includes C# source, build scripts, automated tests, and GitHub Actions
+metadata. Run build.cmd to rebuild ESpammer.exe, or test.cmd to run all checks.
