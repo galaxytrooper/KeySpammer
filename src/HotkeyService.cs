@@ -1,6 +1,6 @@
 using System;
 
-namespace ESpammer
+namespace KeySpammer
 {
     /// <summary>Small seam around RegisterHotKey so the UI can be exercised without claiming real global keys.</summary>
     internal interface IHotkeyService

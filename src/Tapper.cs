@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace ESpammer
+namespace KeySpammer
 {
     internal enum TapperPhase
     {
@@ -170,7 +170,7 @@ namespace ESpammer
 
                 Thread thread = new Thread(delegate() { Run(sessionId, config, cancel.Token); });
                 thread.IsBackground = true;
-                thread.Name = "E Spammer input thread";
+                thread.Name = "KeySpammer input thread";
                 _thread = thread;
 
                 try

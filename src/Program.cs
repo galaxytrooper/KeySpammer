@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace ESpammer
+namespace KeySpammer
 {
     internal static class Program
     {
@@ -15,8 +15,8 @@ namespace ESpammer
             Application.ThreadException += delegate(object sender, ThreadExceptionEventArgs e)
             {
                 MessageBox.Show(
-                    "E Spammer hit an unexpected error:\n\n" + e.Exception.Message,
-                    "E Spammer",
+                    "KeySpammer hit an unexpected error:\n\n" + e.Exception.Message,
+                    "KeySpammer",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             };

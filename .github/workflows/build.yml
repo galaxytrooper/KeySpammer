@@ -25,11 +25,11 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ESpammer-${{ github.run_number }}
+          name: KeySpammer-${{ github.run_number }}
           path: |
-            dist/ESpammer.exe
+            dist/KeySpammer.exe
             dist/README.txt
-            dist/ESpammer-*.zip
+            dist/KeySpammer-*.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -38,7 +38,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/ESpammer.exe
+            dist/KeySpammer.exe
             dist/README.txt
-            dist/ESpammer-*.zip
+            dist/KeySpammer-*.zip
           generate_release_notes: true

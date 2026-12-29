@@ -21,7 +21,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open E Spammer 1.1.0
+        1. Open KeySpammer 1.1.2
         2. Set TAP KEY to ...
         3. Focus ...
         4. Press ...
@@ -31,8 +31,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: E Spammer version
-      placeholder: "1.1.0"
+      label: KeySpammer version
+      placeholder: "1.1.2"
     validations:
       required: true
 

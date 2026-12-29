@@ -1,6 +1,15 @@
 # Changelog
 
-All notable changes to E Spammer are documented in this file.
+All notable changes to KeySpammer are documented in this file.
+
+## [1.1.2] - 2026-12-29
+
+### Changed
+
+- Renamed the project, application, namespace, executable, release package, workflow artifacts, issue templates, and documentation to **KeySpammer**.
+- The window title, messages, tooltips, and accessibility labels now use KeySpammer.
+- Refreshed the app icon and header logo with a K keycap, and regenerated the preview screenshot.
+- Build outputs are now `dist\KeySpammer.exe` and `dist\KeySpammer-1.1.2.zip`.
 
 ## [1.1.1] - 2026-12-29
 

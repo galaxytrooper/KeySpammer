@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace ESpammer
+namespace KeySpammer
 {
     internal enum ButtonTone
     {
@@ -26,7 +26,7 @@ namespace ESpammer
             BackColor = Palette.Background;
             TabStop = false;
             Size = new Size(40, 40);
-            AccessibleName = "E Spammer logo";
+            AccessibleName = "KeySpammer logo";
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -58,7 +58,7 @@ namespace ESpammer
             Rectangle letterRect = new Rectangle(0, (int)Math.Round(1f * s), Width, Height);
             TextRenderer.DrawText(
                 g,
-                "E",
+                "K",
                 UiFonts.LogoLetter,
                 letterRect,
                 Palette.AccentInk,

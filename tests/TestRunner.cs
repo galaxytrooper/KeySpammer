@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Windows.Forms;
-using ESpammer;
+using KeySpammer;
 
-namespace ESpammer.Tests
+namespace KeySpammer.Tests
 {
     internal sealed class StopWatcher
     {
@@ -108,7 +108,7 @@ namespace ESpammer.Tests
 
         private static int Main()
         {
-            Console.WriteLine("E Spammer test suite");
+            Console.WriteLine("KeySpammer test suite");
             Console.WriteLine("--------------------");
 
             Run("mouse movement stops tapping, with threshold handled correctly", MouseMovementTest);

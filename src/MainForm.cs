@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace ESpammer
+namespace KeySpammer
 {
     internal sealed class MainForm : Form
     {
@@ -89,7 +89,7 @@ namespace ESpammer
             ForeColor = Palette.TextPrimary;
             Font = UiFonts.Body;
             ClientSize = new Size(512, 652);
-            Text = "E Spammer";
+            Text = "KeySpammer";
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = true;
@@ -110,7 +110,7 @@ namespace ESpammer
             _logo.Size = new Size(40, 40);
 
             Label appTitle = new Label();
-            appTitle.Text = "E Spammer";
+            appTitle.Text = "KeySpammer";
             appTitle.AutoSize = false;
             appTitle.Location = new Point(72, 17);
             appTitle.Size = new Size(196, 27);
@@ -690,13 +690,13 @@ namespace ESpammer
         {
             if (code == 5)
             {
-                return "The target is probably running as administrator. Run E Spammer as administrator too, or target a non-elevated window.";
+                return "The target is probably running as administrator. Run KeySpammer as administrator too, or target a non-elevated window.";
             }
             if (code <= 0)
             {
-                return "Windows refused the simulated key press. Try again, or run E Spammer as administrator.";
+                return "Windows refused the simulated key press. Try again, or run KeySpammer as administrator.";
             }
-            return "Windows refused the key press (error " + code.ToString(CultureInfo.InvariantCulture) + "). Try again or run E Spammer as administrator.";
+            return "Windows refused the key press (error " + code.ToString(CultureInfo.InvariantCulture) + "). Try again or run KeySpammer as administrator.";
         }
 
         private string DescribeError()

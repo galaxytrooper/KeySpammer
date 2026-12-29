@@ -5,7 +5,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$version = '1.1.1'
+$version = '1.1.2'
 
 $cscCandidates = @(
     (Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'),
@@ -16,14 +16,14 @@ if (-not $csc) {
     throw '.NET Framework 4.x compiler (csc.exe) was not found. This build requires Windows with .NET Framework 4.8.'
 }
 
-$icon = Join-Path $root 'assets\espammer.ico'
+$icon = Join-Path $root 'assets\keyspammer.ico'
 $manifest = Join-Path $root 'assets\app.manifest'
-if (-not (Test-Path $icon)) { throw 'Missing assets\espammer.ico. Run: python tools\make_icon.py' }
+if (-not (Test-Path $icon)) { throw 'Missing assets\keyspammer.ico. Run: python tools\make_icon.py' }
 if (-not (Test-Path $manifest)) { throw 'Missing assets\app.manifest.' }
 
 $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
-$out = Join-Path $dist 'ESpammer.exe'
+$out = Join-Path $dist 'KeySpammer.exe'
 
 $sourceFiles = @(
     'src\Native.cs',
@@ -62,8 +62,8 @@ if (Test-Path $readme) {
 $item = Get-Item $out
 Write-Host ("Built {0} ({1:N0} bytes)" -f $item.FullName, $item.Length)
 
-Get-ChildItem -Path $dist -Filter 'ESpammer-*.zip' -File -ErrorAction SilentlyContinue | Remove-Item -Force
-$zip = Join-Path $dist ("ESpammer-$version.zip")
+Get-ChildItem -Path $dist -Filter 'KeySpammer-*.zip' -File -ErrorAction SilentlyContinue | Remove-Item -Force
+$zip = Join-Path $dist ("KeySpammer-$version.zip")
 $zipItems = @($out)
 if (Test-Path (Join-Path $dist 'README.txt')) {
     $zipItems += (Join-Path $dist 'README.txt')

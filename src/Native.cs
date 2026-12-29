@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace ESpammer
+namespace KeySpammer
 {
     /// <summary>Thin wrappers around the Win32 calls used by the tapper and the window.</summary>
     internal static class Native

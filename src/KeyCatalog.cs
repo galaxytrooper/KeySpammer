@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace ESpammer
+namespace KeySpammer
 {
     internal enum KeybindTarget
     {

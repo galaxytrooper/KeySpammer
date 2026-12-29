@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
-using ESpammer;
+using KeySpammer;
 
-namespace ESpammer.Tests
+namespace KeySpammer.Tests
 {
     internal sealed class UiFakeInput
     {
@@ -399,7 +399,7 @@ namespace ESpammer.Tests
 
         public void Run()
         {
-            Console.WriteLine("E Spammer UI integration tests (hidden window, simulated input)");
+            Console.WriteLine("KeySpammer UI integration tests (hidden window, simulated input)");
             Console.WriteLine("--------------------------------------------------------------");
 
             RunTest("initial layout values and button states", InitialStateTest);

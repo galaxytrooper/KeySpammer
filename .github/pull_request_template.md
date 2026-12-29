@@ -20,4 +20,4 @@ Describe the user-visible change and why it is needed.
 - [ ] No new runtime dependencies or network access
 - [ ] Tests do not send real keys, move the real pointer, or claim real global hotkeys
 - [ ] Updated `README.md`, `README.txt`, and `CHANGELOG.md` for user-visible changes
-- [ ] Refreshed `assets/espammer-preview.png` if the UI layout changed
+- [ ] Refreshed `assets/keyspammer-preview.png` if the UI layout changed

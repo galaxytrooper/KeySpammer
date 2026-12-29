@@ -1,6 +1,6 @@
-# Contributing to E Spammer
+# Contributing to KeySpammer
 
-Thanks for taking the time to improve E Spammer.
+Thanks for taking the time to improve KeySpammer.
 
 ## Development setup
 
@@ -22,7 +22,7 @@ Or with PowerShell:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 ```
 
-`build.ps1` writes `ESpammer.exe` and the zip package to `dist\`. `test.ps1` builds and runs both suites:
+`build.ps1` writes `KeySpammer.exe` and the zip package to `dist\`. `test.ps1` builds and runs both suites:
 
 - Backend tests in `tests\TestRunner.cs`
 - Hidden-window UI tests in `tests\UiTestRunner.cs`
@@ -68,4 +68,4 @@ Please run `build.cmd -Test` before opening a pull request and update the test c
 
 ## Releases
 
-The workflow in `.github/workflows/build.yml` builds and tests every push and pull request. Pushing a `v*` tag such as `v1.1.1` also publishes the executable, quick-start text, and zip package to GitHub Releases. Update `AssemblyInfo.cs`, `build.ps1`, `README.md`, `README.txt`, and `CHANGELOG.md` before tagging.
+The workflow in `.github/workflows/build.yml` builds and tests every push and pull request. Pushing a `v*` tag such as `v1.1.2` also publishes the executable, quick-start text, and zip package to GitHub Releases. Update `AssemblyInfo.cs`, `build.ps1`, `README.md`, `README.txt`, and `CHANGELOG.md` before tagging.

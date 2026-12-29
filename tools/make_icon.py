@@ -1,4 +1,4 @@
-"""Generate the E Spammer app icon (multi-resolution .ico)."""
+"""Generate the KeySpammer app icon (multi-resolution .ico)."""
 
 from pathlib import Path
 
@@ -70,7 +70,7 @@ def main():
     sheen = sheen.filter(ImageFilter.GaussianBlur(10))
     canvas.alpha_composite(sheen)
 
-    # Letter E.
+    # Letter K.
     font_path = None
     for candidate in (r"C:\Windows\Fonts\seguibl.ttf", r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf"):
         if Path(candidate).exists():
@@ -84,17 +84,17 @@ def main():
 
     letter_shadow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(letter_shadow).text(
-        (text_xy[0] + 14, text_xy[1] + 22), "E", font=font, fill=(3, 67, 55, 100), anchor="mm"
+        (text_xy[0] + 14, text_xy[1] + 22), "K", font=font, fill=(3, 67, 55, 100), anchor="mm"
     )
     letter_shadow = letter_shadow.filter(ImageFilter.GaussianBlur(10))
     canvas.alpha_composite(letter_shadow)
     d = ImageDraw.Draw(canvas)
-    d.text(text_xy, "E", font=font, fill=(6, 35, 32, 255), anchor="mm")
+    d.text(text_xy, "K", font=font, fill=(6, 35, 32, 255), anchor="mm")
 
-    png_path = ASSETS / "espammer-icon-256.png"
+    png_path = ASSETS / "keyspammer-icon-256.png"
     canvas.resize((256, 256), Image.Resampling.LANCZOS).save(png_path)
 
-    ico_path = ASSETS / "espammer.ico"
+    ico_path = ASSETS / "keyspammer.ico"
     canvas.save(
         ico_path,
         format="ICO",

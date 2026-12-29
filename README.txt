@@ -1,10 +1,10 @@
-E SPAMMER 1.1.1
+KEYSPAMMER 1.1.2
 ===============
 Taps a key repeatedly until the mouse moves. E is the default; switch keys in the header.
 
 QUICK START
 -----------
-1. Double-click ESpammer.exe.
+1. Double-click KeySpammer.exe.
 2. Leave the defaults or adjust TAP KEY, STOP KEY, SPEED, STOP DISTANCE and COUNTDOWN.
 3. Focus the app that should receive the taps, put the pointer where it can stay still,
    and press the stop hotkey (F8 by default). Or click Start tapping and switch to the
@@ -48,20 +48,20 @@ Countdown:     3 seconds (range 0-10)
 
 IF A KEY IS NOT SENT
 --------------------
-- Close older E Spammer windows before starting this version. They can keep the F8
+- Close older KeySpammer windows before starting this version. They can keep the F8
   hotkey registered and stop the new window from using it.
 - Taps go to the focused window, not necessarily the window under the pointer. Focus
-  your target before starting, or switch to it during the countdown. If E Spammer itself
+  your target before starting, or switch to it during the countdown. If KeySpammer itself
   still has focus, the counters rise but the game receives nothing.
-- A quick test in Roblox: open the in-game chat or another text field, let E Spammer run
+- A quick test in Roblox: open the in-game chat or another text field, let KeySpammer run
   for a moment, and see whether e characters appear. If they do not, Roblox is rejecting
   synthetic keyboard input rather than missing fast taps. Try a lower speed for a longer
   hold, and try borderless windowed mode instead of exclusive fullscreen.
-- Roblox experiences and anti-cheat systems may ignore simulated input entirely. E Spammer
+- Roblox experiences and anti-cheat systems may ignore simulated input entirely. KeySpammer
   does not bypass anti-cheat, UIPI, or other access controls.
 - Some fullscreen games lock the Windows cursor in place while reading the physical mouse.
   If moving the mouse does not stop a run, press the stop hotkey or click Stop instead.
-- If the target is running as administrator, run E Spammer as administrator too.
+- If the target is running as administrator, run KeySpammer as administrator too.
 
 REQUIREMENTS
 ------------
@@ -71,4 +71,4 @@ No installer, network access, telemetry, or third-party runtime. Single executab
 SOURCE AND TESTS
 ----------------
 The project folder includes C# source, build scripts, automated tests, and GitHub Actions
-metadata. Run build.cmd to rebuild ESpammer.exe, or test.cmd to run all checks.
+metadata. Run build.cmd to rebuild KeySpammer.exe, or test.cmd to run all checks.

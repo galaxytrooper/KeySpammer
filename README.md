@@ -1,17 +1,17 @@
-# E Spammer
+# KeySpammer
 
 **Taps a key repeatedly until the mouse moves — E by default, or any supported key you choose.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?logo=dotnet&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-2EA44F)
-![Version](https://img.shields.io/badge/version-1.1.1-5CE1BB)
+![Version](https://img.shields.io/badge/version-1.1.2-5CE1BB)
 
 <p align="center">
-  <img src="assets/espammer-preview.png" width="480" alt="E Spammer window with TAP KEY and STOP KEY chips">
+  <img src="assets/keyspammer-preview.png" width="480" alt="KeySpammer window with TAP KEY and STOP KEY chips">
 </p>
 
-E Spammer is a small native Windows utility for repeating one keyboard key on a timer. It taps **E** out of the box, waits through a short countdown so you can position the pointer, then stops automatically when the mouse moves. You can switch the tapped key and the stop hotkey directly from the header.
+KeySpammer is a small native Windows utility for repeating one keyboard key on a timer. It taps **E** out of the box, waits through a short countdown so you can position the pointer, then stops automatically when the mouse moves. You can switch the tapped key and the stop hotkey directly from the header.
 
 ## Features
 
@@ -28,14 +28,14 @@ E Spammer is a small native Windows utility for repeating one keyboard key on a 
 
 ## Download
 
-- Open the repository's **Releases** page for the latest `ESpammer.exe` and `ESpammer-<version>.zip`. Tagged `v*` releases are built, tested, and attached automatically by GitHub Actions.
+- Open the repository's **Releases** page for the latest `KeySpammer.exe` and `KeySpammer-<version>.zip`. Tagged `v*` releases are built, tested, and attached automatically by GitHub Actions.
 - Or build it locally with `build.cmd` (see [Build and test](#build-and-test)).
 
 The executable targets .NET Framework 4.8, which is included with Windows 10 and Windows 11.
 
 ## Quick start
 
-1. Start `ESpammer.exe`.
+1. Start `KeySpammer.exe`.
 2. Leave the defaults, or adjust the tap key, stop hotkey, speed, stop distance, and countdown.
 3. Focus the window that should receive the taps and put the pointer where it can stay still.
 4. Press the stop hotkey (**F8** by default) or click **Start tapping**.
@@ -47,7 +47,7 @@ The executable targets .NET Framework 4.8, which is included with Windows 10 and
 Keys go to whichever window has keyboard focus when tapping begins.
 
 - **Hotkey route (recommended):** focus the target app, press F8 (or your chosen stop hotkey), and keep the pointer still through the countdown. Focus stays on the target.
-- **Start button route:** clicking Start leaves focus on E Spammer. Switch to the target window during the countdown, or the taps will be sent to E Spammer itself.
+- **Start button route:** clicking Start leaves focus on KeySpammer. Switch to the target window during the countdown, or the taps will be sent to KeySpammer itself.
 
 The pointer's starting position is locked when the countdown ends. Moving the pointer during the countdown only changes where that lock happens.
 
@@ -63,7 +63,7 @@ The two chips in the top-right corner control the keys. Both are editable only w
 - Press **Esc** to cancel capture. Clicking the active chip again also cancels it, and clicking the other chip switches which binding is being captured.
 - The tap key and stop hotkey cannot be the same key. If they would conflict, capture stays open and explains what to change.
 - If another app already owns an F-key, that key is rejected and capture stays open so you can choose a different one.
-- The stop hotkey is registered system-wide so it works while the target app has focus. During capture the registration is temporarily released so the key press reaches E Spammer, then restored or applied to the new F-key.
+- The stop hotkey is registered system-wide so it works while the target app has focus. During capture the registration is temporarily released so the key press reaches KeySpammer, then restored or applied to the new F-key.
 - If hotkey registration fails at startup (for example, another app already owns F8), the **STOP KEY** caption turns amber, the status explains that the key is unavailable globally, and mouse movement still stops tapping. Open **STOP KEY** and choose a free F-key to get a working global stop hotkey again.
 - Changing a binding updates the large key display, status text, and the labels on the Start/Stop buttons.
 - Keybind changes are not saved between launches.
@@ -83,22 +83,22 @@ The two chips in the top-right corner control the keys. Both are editable only w
 
 ## Behavior and reliability
 
-- Before every tap, E Spammer reads the current cursor position and compares it with the locked starting position. Once the pointer is beyond the stop distance, the loop ends without sending another tap.
+- Before every tap, KeySpammer reads the current cursor position and compares it with the locked starting position. Once the pointer is beyond the stop distance, the loop ends without sending another tap.
 - Each tap is sent as a separate key-down, a deliberate hold, and a key-up using `SendInput` scan codes. The hold gives game input loops time to observe the key before it is released. If the key-up reports a failure, it is retried once so a key is not left held. Arrow, navigation, and numpad-divide keys include the extended-key flag.
 - Pressing the stop hotkey or **Stop** cancels immediately, including during the wait between slow taps. The Stop button can also cancel a countdown before any key is sent.
-- If Windows blocks input, tapping stops and the window explains the error. A common cause is an elevated target window: run E Spammer as administrator too, or target a non-elevated window.
-- Some games and security-sensitive apps ignore simulated keyboard input or restrict automation. E Spammer does not bypass anti-cheat, UIPI, or other access controls. Use it only where automation is permitted.
+- If Windows blocks input, tapping stops and the window explains the error. A common cause is an elevated target window: run KeySpammer as administrator too, or target a non-elevated window.
+- Some games and security-sensitive apps ignore simulated keyboard input or restrict automation. KeySpammer does not bypass anti-cheat, UIPI, or other access controls. Use it only where automation is permitted.
 - Automated checks use simulated input, cursor, and hotkey backends so the full test suite can run without moving the pointer, sending real keys, or claiming global hotkeys.
 
 ## Troubleshooting
 
 ### Taps are counted, but the game does nothing
 
-1. **Confirm the target has focus.** E goes to the focused window. Start with F8 while the game is focused, or switch to the game during the countdown after clicking Start. If E Spammer itself still has focus, the counters will rise while the game receives nothing.
-2. **Confirm a fresh v1.1.1 instance is running.** Close older E Spammer windows first. They can keep the F8 hotkey registered and prevent or confuse the new instance. The **STOP KEY** chip should be muted rather than amber; if it is amber, F8 was not registered, so choose a free F-key from the chip.
-3. **Test a held key in a game text field.** Open Roblox chat or another text field and let E Spammer run briefly. If no `e` characters appear, the game is rejecting synthetic keyboard input rather than missing fast taps. Lower **Speed** to give each press its longest hold, and check whether borderless windowed mode behaves differently from exclusive fullscreen.
-4. **Check the game's own binding and rules.** Some experiences do not bind E to an action, remap it, or block external macro input. Roblox and some anti-cheat systems can reject injected input entirely; E Spammer cannot and does not try to bypass those protections.
-5. **Match privilege levels.** If the game runs as administrator, run E Spammer as administrator too.
+1. **Confirm the target has focus.** E goes to the focused window. Start with F8 while the game is focused, or switch to the game during the countdown after clicking Start. If KeySpammer itself still has focus, the counters will rise while the game receives nothing.
+2. **Confirm a fresh v1.1.2 instance is running.** Close older KeySpammer windows first. They can keep the F8 hotkey registered and prevent or confuse the new instance. The **STOP KEY** chip should be muted rather than amber; if it is amber, F8 was not registered, so choose a free F-key from the chip.
+3. **Test a held key in a game text field.** Open Roblox chat or another text field and let KeySpammer run briefly. If no `e` characters appear, the game is rejecting synthetic keyboard input rather than missing fast taps. Lower **Speed** to give each press its longest hold, and check whether borderless windowed mode behaves differently from exclusive fullscreen.
+4. **Check the game's own binding and rules.** Some experiences do not bind E to an action, remap it, or block external macro input. Roblox and some anti-cheat systems can reject injected input entirely; KeySpammer cannot and does not try to bypass those protections.
+5. **Match privilege levels.** If the game runs as administrator, run KeySpammer as administrator too.
 
 The pointer lock used by some fullscreen games can also keep the Windows cursor in one place while the physical mouse moves. If moving the mouse does not stop a run in your fullscreen game, press the stop hotkey or **Stop**; the stop hotkey is the reliable fallback.
 
@@ -128,9 +128,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 
 `build.ps1` produces:
 
-- `dist\ESpammer.exe`
+- `dist\KeySpammer.exe`
 - `dist\README.txt`
-- `dist\ESpammer-1.1.1.zip`
+- `dist\KeySpammer-1.1.2.zip`
 
 `test.ps1` compiles and runs two suites:
 
@@ -145,7 +145,7 @@ The UI tests create a real `MainForm` with simulated input and hotkey services, 
 
 1. Checkout on `windows-latest`
 2. Run `build.ps1 -Test`
-3. Upload `ESpammer.exe`, the quick-start text, and the zip as workflow artifacts
+3. Upload `KeySpammer.exe`, the quick-start text, and the zip as workflow artifacts
 4. On `v*` tags, publish the same files as a GitHub Release
 
 The icon can be regenerated with Python and Pillow:
@@ -179,4 +179,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Version
 
-1.1.1 — 2026-12-29. See [CHANGELOG.md](CHANGELOG.md).
+1.1.2 — 2026-12-29. See [CHANGELOG.md](CHANGELOG.md).

@@ -15,7 +15,7 @@ if (-not $csc) {
 
 $buildDir = Join-Path $root 'build'
 New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
-$out = Join-Path $buildDir 'ESpammer.Tests.exe'
+$out = Join-Path $buildDir 'KeySpammer.Tests.exe'
 
 $sourceFiles = @(
     'src\Native.cs',
@@ -49,7 +49,7 @@ if ($testExit -ne 0) {
 
 # UI integration tests: a hidden MainForm driven by a fake input backend. No real keys,
 # real mouse movement, or foreground changes are involved.
-$uiOut = Join-Path $buildDir 'ESpammer.UiTests.exe'
+$uiOut = Join-Path $buildDir 'KeySpammer.UiTests.exe'
 $uiSourceFiles = @(
     'src\Native.cs',
     'src\Tapper.cs',
