@@ -26,6 +26,7 @@ namespace ESpammer
         public readonly int IntervalMs;
         public readonly int StopDistancePx;
         public readonly int CountdownMs;
+        public readonly int HoldMs;
         public readonly ushort VirtualKey;
 
         public TapperConfig(int tapsPerSecond, int stopDistancePx, int countdownSeconds, ushort virtualKey = 0x45)
@@ -42,6 +43,9 @@ namespace ESpammer
             IntervalMs = Math.Max(1, (int)Math.Round(1000.0 / tapsPerSecond));
             StopDistancePx = stopDistancePx;
             CountdownMs = countdownSeconds * 1000;
+            // Hold the key down for most of the tap interval (leaving an 8 ms release gap,
+            // capped at 50 ms). Slower speeds therefore produce longer, more game-friendly presses.
+            HoldMs = Math.Min(50, Math.Max(1, IntervalMs - 8));
             VirtualKey = virtualKey;
         }
     }
@@ -284,7 +288,7 @@ namespace ESpammer
                         return;
                     }
 
-                    if (!_sendTap(config.VirtualKey, out errorCode))
+                    if (!_sendTap(config.VirtualKey, config.HoldMs, out errorCode))
                     {
                         reason = StopReason.InputBlocked;
                         return;

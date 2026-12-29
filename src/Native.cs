@@ -1,5 +1,7 @@
 using System;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace ESpammer
 {
@@ -79,7 +81,7 @@ namespace ESpammer
         }
 
         public delegate bool CursorReader(out POINT point);
-        public delegate bool KeyTapSender(ushort virtualKey, out int errorCode);
+        public delegate bool KeyTapSender(ushort virtualKey, int holdMs, out int errorCode);
 
         [DllImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
@@ -118,10 +120,12 @@ namespace ESpammer
         private static extern bool SetCursorPosNative(int x, int y);
 
         /// <summary>
-        /// Sends one complete key tap (down, then up) using scan-code input so it works in most apps and games.
+        /// Sends one key tap as a separate key-down, a deliberate hold, and a key-up.
+        /// Holding the key matters for frame-based games: a down/up pair sent in the same instant
+        /// can fall entirely between two input polls and never be seen.
         /// Returns false and the Win32 error when Windows refuses the input.
         /// </summary>
-        public static bool TrySendVirtualKey(ushort virtualKey, out int errorCode)
+        public static bool TrySendVirtualKey(ushort virtualKey, int holdMs, out int errorCode)
         {
             errorCode = 0;
 
@@ -141,27 +145,54 @@ namespace ESpammer
             bool extended = IsExtendedKey(virtualKey);
             INPUT down = CreateKeyInput((ushort)scan, extended, false);
             INPUT up = CreateKeyInput((ushort)scan, extended, true);
-            INPUT[] inputs = new INPUT[] { down, up };
+            INPUT[] one = new INPUT[1];
+            one[0] = down;
 
-            uint sent = SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(INPUT)));
-            if (sent == inputs.Length)
+            uint sentDown = SendInput(1, one, Marshal.SizeOf(typeof(INPUT)));
+            if (sentDown != 1)
+            {
+                errorCode = Marshal.GetLastWin32Error();
+                if (errorCode == 0) errorCode = -1;
+                return false;
+            }
+
+            if (holdMs > 0)
+            {
+                WaitForMilliseconds(holdMs);
+            }
+
+            one[0] = up;
+            uint sentUp = SendInput(1, one, Marshal.SizeOf(typeof(INPUT)));
+            if (sentUp == 1)
             {
                 return true;
             }
 
             errorCode = Marshal.GetLastWin32Error();
-            if (sent == 1)
-            {
-                // Never leave the key held down if only the key-down half made it through.
-                INPUT[] release = new INPUT[] { up };
-                SendInput(1, release, Marshal.SizeOf(typeof(INPUT)));
-            }
-
-            if (errorCode == 0)
-            {
-                errorCode = -1;
-            }
+            // Retry the release once so a transient failure cannot leave the key held down.
+            one[0] = up;
+            SendInput(1, one, Marshal.SizeOf(typeof(INPUT)));
+            if (errorCode == 0) errorCode = -1;
             return false;
+        }
+
+        private static void WaitForMilliseconds(int milliseconds)
+        {
+            long end = Stopwatch.GetTimestamp() + (long)Math.Round(milliseconds * (Stopwatch.Frequency / 1000.0));
+            while (true)
+            {
+                long remaining = end - Stopwatch.GetTimestamp();
+                if (remaining <= 0) break;
+                double remainingMs = remaining * 1000.0 / Stopwatch.Frequency;
+                if (remainingMs > 2.0)
+                {
+                    Thread.Sleep((int)Math.Min(2.0, remainingMs - 1.0));
+                }
+                else
+                {
+                    Thread.SpinWait(40);
+                }
+            }
         }
 
         private static bool IsExtendedKey(ushort virtualKey)

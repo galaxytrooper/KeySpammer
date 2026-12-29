@@ -31,7 +31,7 @@ namespace ESpammer.Tests
             }
         }
 
-        public bool SendTap(ushort virtualKey, out int errorCode)
+        public bool SendTap(ushort virtualKey, int holdMs, out int errorCode)
         {
             lock (_sync)
             {

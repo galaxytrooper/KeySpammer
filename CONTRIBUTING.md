@@ -68,4 +68,4 @@ Please run `build.cmd -Test` before opening a pull request and update the test c
 
 ## Releases
 
-The workflow in `.github/workflows/build.yml` builds and tests every push and pull request. Pushing a `v*` tag such as `v1.1.0` also publishes the executable, quick-start text, and zip package to GitHub Releases. Update `AssemblyInfo.cs`, `build.ps1`, `README.md`, `README.txt`, and `CHANGELOG.md` before tagging.
+The workflow in `.github/workflows/build.yml` builds and tests every push and pull request. Pushing a `v*` tag such as `v1.1.1` also publishes the executable, quick-start text, and zip package to GitHub Releases. Update `AssemblyInfo.cs`, `build.ps1`, `README.md`, `README.txt`, and `CHANGELOG.md` before tagging.

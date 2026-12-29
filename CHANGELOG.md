@@ -2,6 +2,18 @@
 
 All notable changes to E Spammer are documented in this file.
 
+## [1.1.1] - 2026-12-29
+
+### Fixed
+
+- Each synthetic tap now holds the key down for a deliberate interval instead of sending key-down and key-up in the same instant. At the default 30 taps/s the key is held for 25 ms with an 8 ms release gap; slower speeds hold up to 50 ms. This gives frame-based games and fullscreen input loops time to register the press.
+- Key-down and key-up are sent separately, and a failed key-up is retried once so the key is not left held.
+- The README now explains how to diagnose fullscreen games that count taps but do not react to them, including focus checks, the amber hotkey warning, synthetic-input rejection, and pointer-lock limitations.
+
+### Added
+
+- Two backend checks for hold-time scaling at 20 and 100 taps/s, plus hold-time propagation checks in the tap path.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

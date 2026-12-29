@@ -1,4 +1,4 @@
-E SPAMMER 1.1.0
+E SPAMMER 1.1.1
 ===============
 Taps a key repeatedly until the mouse moves. E is the default; switch keys in the header.
 
@@ -41,15 +41,27 @@ Countdown:     3 seconds (range 0-10)
 
 - Change a value with the - / + buttons, the mouse wheel over it, or the arrow keys
   after clicking it. Home and End jump to the minimum and maximum.
+- Each tap holds the key down for the tap interval minus 8 ms, up to 50 ms. At the default
+  30 taps/s that is 25 ms; lowering the speed makes each press longer (42 ms at 20 taps/s,
+  50 ms at 10 taps/s). This gives games time to register the press.
 - Settings and keybinds are locked while tapping and reset on the next launch.
 
 IF A KEY IS NOT SENT
 --------------------
+- Close older E Spammer windows before starting this version. They can keep the F8
+  hotkey registered and stop the new window from using it.
 - Taps go to the focused window, not necessarily the window under the pointer. Focus
-  your target before starting, or switch to it during the countdown.
+  your target before starting, or switch to it during the countdown. If E Spammer itself
+  still has focus, the counters rise but the game receives nothing.
+- A quick test in Roblox: open the in-game chat or another text field, let E Spammer run
+  for a moment, and see whether e characters appear. If they do not, Roblox is rejecting
+  synthetic keyboard input rather than missing fast taps. Try a lower speed for a longer
+  hold, and try borderless windowed mode instead of exclusive fullscreen.
+- Roblox experiences and anti-cheat systems may ignore simulated input entirely. E Spammer
+  does not bypass anti-cheat, UIPI, or other access controls.
+- Some fullscreen games lock the Windows cursor in place while reading the physical mouse.
+  If moving the mouse does not stop a run, press the stop hotkey or click Stop instead.
 - If the target is running as administrator, run E Spammer as administrator too.
-- Some apps and games ignore simulated keyboard input for policy or security reasons.
-  E Spammer does not bypass anti-cheat or other access controls.
 
 REQUIREMENTS
 ------------

@@ -41,6 +41,7 @@ namespace ESpammer.Tests
         public bool FailCursors;
         public Action<int> AfterSend;
         public ushort LastVirtualKey;
+        public int LastHoldMs;
 
         public bool ReadCursor(out Native.POINT point)
         {
@@ -56,7 +57,7 @@ namespace ESpammer.Tests
             }
         }
 
-        public bool SendTap(ushort virtualKey, out int errorCode)
+        public bool SendTap(ushort virtualKey, int holdMs, out int errorCode)
         {
             int number;
             Action<int> callback;
@@ -64,6 +65,7 @@ namespace ESpammer.Tests
             {
                 number = ++Sends;
                 LastVirtualKey = virtualKey;
+                LastHoldMs = holdMs;
                 errorCode = ErrorCode;
                 if (ThrowOnSend) throw new InvalidOperationException("simulated input failure");
                 if (BlockSends) return false;
@@ -198,7 +200,7 @@ namespace ESpammer.Tests
                 Check(result != null && result.SessionId == session, "stop event carries the session id");
                 Check(result != null && result.Reason == StopReason.MouseMoved, "reason is MouseMoved", result == null ? "no result" : result.Reason.ToString());
                 Check(tapper.Taps == 5, "5 px of drift is tolerated and no tap is sent after a 6 px move", "taps=" + tapper.Taps);
-                Check(input.LastVirtualKey == 0x46, "the configured tap key is passed to the input sender", "vk=0x" + input.LastVirtualKey.ToString("X2"));
+                Check(input.LastVirtualKey == 0x46 && input.LastHoldMs == 17, "the configured key and hold time are passed to the input sender", "vk=0x" + input.LastVirtualKey.ToString("X2") + ", hold=" + input.LastHoldMs + " ms");
                 Check(input.Sends == 5, "input was sent exactly five times", "sends=" + input.Sends);
                 Check(tapper.Phase == TapperPhase.Idle, "phase returns to Idle");
 
@@ -226,7 +228,7 @@ namespace ESpammer.Tests
                 Check(session2 > session, "a new session gets a new id", session + " -> " + session2);
                 Check(stopped2 && second.Result != null && second.Result.Reason == StopReason.Cancelled, "second session cancels cleanly");
                 Check(tapper.Phase == TapperPhase.Idle && tapper.Taps >= 2, "second session returns to Idle with taps recorded", "taps=" + tapper.Taps);
-                Check(input.LastVirtualKey == 0x45, "omitting the key option falls back to E", "vk=0x" + input.LastVirtualKey.ToString("X2"));
+                Check(input.LastVirtualKey == 0x45 && input.LastHoldMs == 32, "omitting the key option falls back to E and the hold scales with speed", "vk=0x" + input.LastVirtualKey.ToString("X2") + ", hold=" + input.LastHoldMs + " ms");
             }
         }
 
@@ -392,9 +394,11 @@ namespace ESpammer.Tests
             Check(ThrowsArgumentOutOfRange(delegate { new TapperConfig(30, 4, 3, 0); }), "virtual key 0 is rejected");
 
             TapperConfig config = new TapperConfig(30, 4, 3);
-            Check(config.IntervalMs == 33 && config.StopDistancePx == 4 && config.CountdownMs == 3000 && config.VirtualKey == 0x45,
-                "valid settings map to the expected timing and default E key",
-                "interval=" + config.IntervalMs + " ms, vk=0x" + config.VirtualKey.ToString("X2"));
+            Check(config.IntervalMs == 33 && config.HoldMs == 25 && config.StopDistancePx == 4 && config.CountdownMs == 3000 && config.VirtualKey == 0x45,
+                "valid settings map to the expected timing, 25 ms hold and default E key",
+                "interval=" + config.IntervalMs + " ms, hold=" + config.HoldMs + " ms, vk=0x" + config.VirtualKey.ToString("X2"));
+            Check(new TapperConfig(20, 4, 3).HoldMs == 42, "slower tapping holds each key longer (42 ms at 20 taps/s)", "hold=" + new TapperConfig(20, 4, 3).HoldMs + " ms");
+            Check(new TapperConfig(100, 4, 3).HoldMs == 2, "fast tapping keeps the hold short enough to leave a release gap", "hold=" + new TapperConfig(100, 4, 3).HoldMs + " ms");
         }
 
         private static bool ThrowsArgumentOutOfRange(Action action)
